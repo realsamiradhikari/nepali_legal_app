@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal Legal Assistant - संवैधानिक सहायक</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-balance-scale nepal-icon"></i>
+                    <div class="logo-text">
+                        <span class="logo-main">Nepal Legal</span>
+                        <span class="logo-sub">संवैधानिक सहायक</span>
+                    </div>
+                </div>
+                <button class="new-chat-btn" onclick="chatInterface.clearChat()">
+                    <i class="fas fa-plus"></i>
+                    <span>New Chat</span>
+                </button>
+            </div>
+            
+            <div class="chat-history">
+                <div class="history-section">
+                    <h3>Recent Conversations</h3>
+                    <div class="history-items" id="chat-history-list">
+                        <!-- Chat history will be populated here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="username">Legal Researcher</span>
+                        <span class="status">Nepal Constitutional Law</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main-chat">
+            <!-- Header -->
+            <div class="chat-header">
+                <div class="chat-title">
+                    <h1>Nepal Legal Assistant</h1>
+                    <p>Ask questions about Nepal's Constitution and legal framework</p>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn" title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <div class="status-indicator" id="statusIndicator">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Ready</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Messages Container -->
+            <div class="chat-container">
+                <div class="messages-wrapper">
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Welcome Message -->
+                        <div class="welcome-screen" id="welcomeScreen">
+                            <div class="welcome-content">
+                                <div class="welcome-icon">
+                                    <i class="fas fa-balance-scale"></i>
+                                </div>
+                                <h2>Welcome to Nepal Legal Assistant</h2>
+                                <p>Your AI-powered guide to Nepal's Constitution and legal framework</p>
+                                
+                                <div class="example-prompts">
+                                    <h3>Try asking about:</h3>
+                                    <div class="prompt-grid">
+                                        <button class="prompt-card" onclick="askSampleQuestion('What are the fundamental rights guaranteed by Nepal Constitution?')">
+                                            <i class="fas fa-user-shield"></i>
+                                            <span>Fundamental Rights</span>
+                                        </button>
+                                        <button class="prompt-card" onclick="askSampleQuestion('What is the penalty for marijuana possession in Nepal?')">
+                                            <i class="fas fa-gavel"></i>
+                                            <span>Drug Laws</span>
+                                        </button>
+                                        <button class="prompt-card" onclick="askSampleQuestion('What are the citizenship provisions in Nepal Constitution?')">
+                                            <i class="fas fa-passport"></i>
+                                            <span>Citizenship Laws</span>
+                                        </button>
+                                        <button class="prompt-card" onclick="askSampleQuestion('How does the court system work in Nepal?')">
+                                            <i class="fas fa-building-columns"></i>
+                                            <span>Judicial System</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-area">
+                    <div class="input-container">
+                        <form id="questionForm" class="input-form">
+                            <div class="input-wrapper">
+                                <textarea 
+                                    id="questionInput" 
+                                    class="message-input" 
+                                    placeholder="Ask about Nepal's Constitution and laws..."
+                                    rows="1"
+                                    maxlength="1000"
+                                ></textarea>
+                                <div class="input-actions">
+                                    <button type="button" class="voice-btn" id="voiceConversationBtn" title="Start Voice Conversation">
+                                        <i class="fas fa-microphone"></i>
+                                    </button>
+                                    <button type="button" class="voice-sound-btn" id="voiceSoundBtn" title="Voice Settings">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                    <button type="submit" class="send-btn" id="sendButton">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="input-footer">
+                            <span class="disclaimer">This AI provides legal information for educational purposes only. Consult a qualified lawyer for legal advice.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingModal" class="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner">
+                <div class="nepal-spinner">
+                    <div class="spinner-ring"></div>
+                    <div class="spinner-ring"></div>
+                    <div class="spinner-ring"></div>
+                </div>
+            </div>
+            <p>Processing your legal query...</p>
+            <p class="nepali-text">तपाईंको कानुनी प्रश्न प्रशोधन गर्दै...</p>
+        </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+
+    <!-- Voice Conversation Overlay -->
+    <div id="voiceConversationOverlay" class="voice-conversation-overlay" style="display:none;">
+        <div class="vco-backdrop" data-close-overlay></div>
+        <div class="vco-panel">
+            <div class="vco-header">
+                <div class="vco-title"><i class="fas fa-microphone"></i> Voice Conversation</div>
+                <div class="vco-controls">
+                    <button class="vco-btn vco-min" title="Minimize" data-minimize-overlay><i class="fas fa-minus"></i></button>
+                    <button class="vco-btn vco-close" title="Close" data-close-overlay><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            <div class="vco-body">
+                <div class="vco-status" id="vcoStatus">Idle</div>
+                <div class="vco-wave" id="vcoWave">
+                    <div class="bar" style="--i:1"></div>
+                    <div class="bar" style="--i:2"></div>
+                    <div class="bar" style="--i:3"></div>
+                    <div class="bar" style="--i:4"></div>
+                    <div class="bar" style="--i:5"></div>
+                    <div class="bar" style="--i:6"></div>
+                    <div class="bar" style="--i:7"></div>
+                    <div class="bar" style="--i:8"></div>
+                    <div class="bar" style="--i:9"></div>
+                    <div class="bar" style="--i:10"></div>
+                </div>
+                <div class="vco-transcription" id="vcoTranscription"></div>
+            </div>
+            <div class="vco-footer">
+                <button class="vco-action-btn" id="vcoRecordBtn" title="Start / Stop Recording"><i class="fas fa-microphone"></i></button>
+                <button class="vco-action-btn" id="vcoStopTTSBtn" style="display:none;"><i class="fas fa-volume-xmark"></i><span>Stop Voice</span></button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

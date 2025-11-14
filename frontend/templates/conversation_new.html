@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Conversation - Nepal Legal Assistant</title>
+    <link rel="stylesheet" href="/static/css/conversation.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Main Chat Area -->
+        <div class="chat-messages" id="conversationHistory">
+            <!-- Welcome Message -->
+            <div class="welcome-message">
+                <div class="assistant-avatar">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <div class="message-content">
+                    <h3>🇳🇵 Nepal Legal Voice Assistant</h3>
+                    <p>I'm ready to help you with Nepal's legal framework. Use the voice controls below to speak your question clearly in English, or type your question.</p>
+                    <div class="quick-tips">
+                        <div class="tip">🎤 Click microphone to start recording</div>
+                        <div class="tip">🗣️ Speak clearly in English</div>
+                        <div class="tip">⏹️ I'll automatically stop and respond</div>
+                        <div class="tip">🔇 Use stop button to cut off speech</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area with Voice Controls -->
+        <div class="input-container">
+            <!-- Voice Status Display -->
+            <div class="voice-status" id="voiceStatus">
+                <div class="status-indicator" id="statusIndicator">
+                    <i class="fas fa-microphone" id="statusIcon"></i>
+                    <span id="statusText">Ready</span>
+                </div>
+            </div>
+
+            <!-- Voice Visualizer -->
+            <div class="voice-visualizer" id="voiceVisualizer">
+                <div class="wave-container">
+                    <div class="wave-bar bar-1"></div>
+                    <div class="wave-bar bar-2"></div>
+                    <div class="wave-bar bar-3"></div>
+                    <div class="wave-bar bar-4"></div>
+                    <div class="wave-bar bar-5"></div>
+                    <div class="wave-bar bar-6"></div>
+                    <div class="wave-bar bar-7"></div>
+                </div>
+                <div class="wave-glow"></div>
+            </div>
+
+            <!-- Prompt Input Area -->
+            <div class="prompt-container">
+                <div class="prompt-input">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Ask about Nepal's Constitution and laws, or use voice..." 
+                        rows="1"></textarea>
+                    
+                    <!-- Voice Controls -->
+                    <div class="voice-controls">
+                        <!-- Microphone Button -->
+                        <button id="mainMicButton" class="voice-btn mic-btn" onclick="toggleConversation()" title="Record Voice">
+                            <i class="fas fa-microphone" id="micIcon"></i>
+                        </button>
+                        
+                        <!-- Stop TTS Button -->
+                        <button id="stopTtsButton" class="voice-btn stop-btn" style="display: none;" onclick="stopCurrentTTS()" title="Stop Speaking">
+                            <i class="fas fa-stop"></i>
+                        </button>
+                        
+                        <!-- TTS Toggle -->
+                        <button id="ttsToggle" class="voice-btn tts-btn" title="Toggle Text-to-Speech">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        
+                        <!-- Send Button -->
+                        <button id="sendButton" class="voice-btn send-btn" onclick="sendMessage()" title="Send Message">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="input-footer">
+                    <div class="status-description" id="statusDescription">
+                        Nepal Legal Assistant can make mistakes. Verify important information.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error/Info Messages -->
+        <div class="message-overlay" id="messageOverlay"></div>
+    </div>
+
+    <script src="/static/js/conversation.js"></script>
+</body>
+</html>
